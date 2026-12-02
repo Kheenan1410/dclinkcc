@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atushe Rock Lobster Company</title>
+<meta name="description" content="Atushe Rock Lobster Company harvests and prepares Namibian West Coast Rock Lobster for local and Asian markets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap">
+<style>
+/* Layout: sticky nav, harbour photo hero with a wave edge, fact row, species + product forms,
+   photo mosaic of the working yard, three reasons, board list, contact panel. */
+:root {
+  --bg: #F2F7FA;
+  --surface: #FFFFFF;
+  --fg: #0C2A3A;
+  --muted: #4A6575;
+  --line: #D3E1E8;
+  --ocean: #0A6FA3;
+  --ocean-bright: #1A9ED8;
+  --coral: #D63A21;
+  --coral-ink: #FFFFFF;
+  --deep: #08273A;
+  --font-display: 'Poiret One', 'Jost', system-ui, sans-serif;
+  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #06192A; --surface: #0C2638; --fg: #E6F1F6; --muted: #9DB6C4; --line: #1C3A4E;
+    --ocean: #5CC3F2; --ocean-bright: #2BA8E6; --coral: #FF6B4E; --coral-ink: #2A0A03; --deep: #04121D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #06192A; --surface: #0C2638; --fg: #E6F1F6; --muted: #9DB6C4; --line: #1C3A4E;
+  --ocean: #5CC3F2; --ocean-bright: #2BA8E6; --coral: #FF6B4E; --coral-ink: #2A0A03; --deep: #04121D;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+img { display: block; max-width: 100%; }
+a { color: var(--ocean); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ocean-bright); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1160px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.display { font-family: var(--font-display); font-weight: 400; -webkit-text-stroke: 0.5px currentColor; letter-spacing: 0.03em; }
+.eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ocean); margin: 0 0 0.75rem; }
+p { margin: 0; }
+.lead { font-size: 1.2rem; max-width: 60ch; }
+.muted { color: var(--muted); }
+
+/* Header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; }
+.brand { display: flex; flex-direction: column; text-decoration: none; color: var(--fg); line-height: 1.05; }
+.brand b { font-family: var(--font-display); font-weight: 400; -webkit-text-stroke: 0.6px currentColor; font-size: 1.7rem; letter-spacing: 0.12em; }
+.brand span { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 1.5rem; }
+.nav a:not(.btn) { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.nav a:not(.btn):hover { color: var(--ocean); }
+@media (max-width: 760px) { .nav a:not(.btn) { display: none; } }
+
+.btn {
+  display: inline-block; padding: 0.7rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; background: var(--coral); color: var(--coral-ink); border: 2px solid var(--coral);
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.7); }
+.btn.ghost:hover { background: rgba(255,255,255,0.12); filter: none; }
+
+/* Hero */
+.hero { position: relative; isolation: isolate; color: #fff; overflow: hidden; background: var(--deep); }
+.hero > img.bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, rgba(5,28,43,0.9) 0%, rgba(5,28,43,0.72) 45%, rgba(5,28,43,0.35) 100%);
+}
+.hero .wrap { display: grid; gap: 2.5rem; align-items: center; padding-block: 4.5rem 7rem; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.35fr 0.65fr; } }
+.hero .eyebrow { color: #8FD6F7; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.08; margin-bottom: 1.25rem; }
+.hero .lead { color: #E3F0F6; margin-bottom: 2rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.logo-card { justify-self: center; background: #fff; border-radius: 28px; padding: 14px; width: min(100%, 300px); box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+.logo-card img { width: 100%; height: auto; border-radius: 16px; }
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 64px; }
+.wave path { fill: var(--bg); }
+.wave path.back { fill: var(--ocean-bright); opacity: 0.5; }
+
+/* Facts */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.5rem 2rem; padding-block: 0.5rem 3.5rem; margin: 0; }
+.facts div { border-top: 2px solid var(--line); padding-top: 0.75rem; }
+.facts dt { font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0.15rem 0 0; font-weight: 500; font-size: 1.1rem; }
+
+/* Sections */
+section { padding-block: 4.5rem; scroll-margin-top: 4.5rem; }
+.section-head { margin-bottom: 2.25rem; max-width: 46rem; }
+.section-head h2 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.06em; }
+.section-head p { margin-top: 1rem; color: var(--muted); }
+
+.about-grid { display: grid; gap: 3rem; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1.1fr 0.9fr; } }
+.about-grid .stack { display: grid; gap: 1.1rem; }
+.founders { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; align-self: start; }
+.founders h3 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ocean); margin-bottom: 1rem; font-weight: 600; }
+.founders ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.founders li { padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+.founders li:last-child { border-bottom: 0; padding-bottom: 0; }
+.founders .note { margin-top: 1.1rem; font-size: 0.95rem; color: var(--muted); }
+
+.band { background: var(--deep); color: #E6F1F6; }
+.band .eyebrow { color: #8FD6F7; }
+.mv { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .mv { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.mv h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+.mv p { color: #C9DDE8; max-width: 52ch; }
+
+.species { display: grid; gap: 2.5rem; align-items: center; margin-bottom: 3.5rem; }
+@media (min-width: 900px) { .species { grid-template-columns: 1.05fr 0.95fr; } }
+.species img { border-radius: 16px; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.species h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.species .latin { font-style: italic; color: var(--ocean); font-weight: 500; margin-bottom: 1rem; }
+
+.forms { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; min-width: 0; }
+.form-card .tag { display: inline-block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 0.6rem; }
+.form-card h3 { font-family: var(--font-display); font-weight: 400; -webkit-text-stroke: 0.5px currentColor; font-size: 1.7rem; letter-spacing: 0.04em; margin-bottom: 0.7rem; }
+.form-card p { color: var(--muted); font-size: 1rem; }
+.promise { margin-top: 2.25rem; max-width: 62ch; }
+
+/* Mosaic */
+.mosaic { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+.mosaic figure { margin: 0; position: relative; overflow: hidden; border-radius: 14px; min-height: 200px; background: var(--deep); }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; }
+.mosaic figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.9rem 0.7rem; color: #fff; font-size: 0.85rem; font-weight: 500;
+  background: linear-gradient(to top, rgba(4,18,29,0.82), rgba(4,18,29,0));
+}
+@media (min-width: 900px) {
+  .mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 250px; }
+}
+
+.supply { display: grid; gap: 2rem; margin-top: 3rem; }
+@media (min-width: 900px) { .supply { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+/* Why */
+.why { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.why article { border-top: 3px solid var(--ocean-bright); padding-top: 1.1rem; min-width: 0; }
+.why h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+.why p { color: var(--muted); }
+.why-close { margin-top: 2.25rem; font-size: 1.15rem; max-width: 56ch; }
+
+/* Luderitz */
+.roots { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .roots { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.roots .pics { display: grid; gap: 0.75rem; grid-template-columns: 1.4fr 1fr; align-items: stretch; }
+.roots .pics img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.roots .pics .sign { grid-column: 1; aspect-ratio: 16 / 9; }
+.roots .pics .post { grid-column: 2; grid-row: 1 / span 2; }
+.roots .pics .harbour { grid-column: 1; aspect-ratio: 16 / 9; }
+
+/* Board */
+.board { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0 0 2rem; padding: 0; list-style: none; }
+.board li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.35rem; min-width: 0; }
+.board .name { font-weight: 600; font-size: 1.1rem; }
+.board .role { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ocean); font-weight: 600; margin-top: 0.2rem; }
+
+/* Contact */
+.contact { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .contact { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } }
+.contact h2 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0; }
+.panel div { min-width: 0; }
+.panel dt { font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 0.2rem; }
+.panel dd { margin: 0; overflow-wrap: anywhere; }
+.panel .full { grid-column: 1 / -1; }
+.copy-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.copy { font: inherit; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ocean); cursor: pointer; }
+.copy:hover { border-color: var(--ocean); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 2.5rem; color: var(--muted); font-size: 0.92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Atushe Rock Lobster Company, top of page">
+      <b>ATUSHE</b><span>Rock Lobster Company</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#process">Supply chain</a>
+      <a href="#why">Why Atushe</a>
+      <a href="#board">Board</a>
+      <a class="btn" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img class="bg" src="img/harbour.jpg" alt="">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">West Coast Rock Lobster &middot; Namibia</p>
+        <h1 class="display">Excellence, sustainability, impact-driven harvesting.</h1>
+        <p class="lead">Atushe Rock Lobster Company harvests and prepares West Coast Rock Lobster (<i>Jasus lalandii</i>) for local and Asian markets, owned by Namibians and rooted in L&uuml;deritz.</p>
+        <div class="actions">
+          <a class="btn" href="#products">Our products</a>
+          <a class="btn ghost" href="#contact">Contact us</a>
+        </div>
+      </div>
+      <div class="logo-card">
+        <img src="img/logo.jpg" alt="Atushe Rock Lobster Company logo: a red rock lobster on a blue oval above stylised waves" width="500" height="500">
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="back" d="M0 34 C120 6 240 6 360 34 S600 62 720 34 S960 6 1080 34 S1320 62 1440 34 V64 H0 Z"/>
+      <path d="M0 46 C120 18 240 18 360 46 S600 70 720 46 S960 18 1080 46 S1320 70 1440 46 V64 H0 Z"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Incorporated</dt><dd>2001, as a joint venture</dd></div>
+      <div><dt>Ownership</dt><dd>100% Namibian citizens</dd></div>
+      <div><dt>Species</dt><dd><i>Jasus lalandii</i></dd></div>
+      <div><dt>Registration no.</dt><dd>2001/0063</dd></div>
+    </dl>
+  </div>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:1.5rem">
+          <p class="eyebrow">About us</p>
+          <h2 class="display">A Namibian company, rebuilt by its owners</h2>
+        </div>
+        <div class="stack">
+          <p>Atushe Rock Lobsters Company (Pty) Ltd was incorporated in 2001 as a joint venture between four founding companies. Lalandii Holdings (Pty) Ltd managed the company until 18 February 2022, when it sold its shares to the remaining shareholders.</p>
+          <p>Atushe&rsquo;s shareholders are 100% Namibian citizens, predominantly from L&uuml;deritz. They are previously disadvantaged individuals dedicated to revitalising the company and contributing to the growth of the local economy.</p>
+        </div>
+      </div>
+      <aside class="founders" aria-label="Founding companies">
+        <h3>Founding companies, 2001</h3>
+        <ul>
+          <li>Lalandii Holdings (Pty) Ltd</li>
+          <li>Omongua Fishing (Pty) Ltd</li>
+          <li>Bogenfels Fisheries (Pty)</li>
+          <li>Jeselto Close Corporation</li>
+        </ul>
+        <p class="note">Lalandii Holdings divested its shares on 18 February 2022.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="mission">
+    <div class="wrap mv">
+      <div>
+        <p class="eyebrow">Mission</p>
+        <h2 class="display">Lead in responsible harvesting</h2>
+        <p>Our mission is to lead the way in responsible and sustainable rock lobster harvesting. It goes beyond profitability: we aim to create lasting positive impact by fostering local economic development, promoting environmental conservation, and delivering a product that reflects our dedication to excellence.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Vision</p>
+        <h2 class="display">The premier source of Namibian rock lobster</h2>
+        <p>Atushe aims to be synonymous with excellence, integrity, and a positive impact on both people and the planet, recognised for the highest standards of premium quality through continuous innovation, collaboration and sustainable practices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Rock lobster products</p>
+        <h2 class="display">Three forms, one standard</h2>
+      </div>
+
+      <div class="species">
+        <img src="img/aquarium.jpg" alt="West Coast rock lobsters on a rocky reef in an aquarium tank, with kelp at the left" loading="lazy" width="1400" height="1050">
+        <div>
+          <h3 class="display">West Coast Rock Lobster</h3>
+          <p class="latin">Jasus lalandii, also known as spiny lobster</p>
+          <p>Easy to identify by the absence of claws on the first four pairs of walking legs, and by tall, thick, spiny antennae. The species usually lives among rocks and reefs, in crevices.</p>
+        </div>
+      </div>
+
+      <div class="forms">
+        <article class="form-card">
+          <span class="tag">Local and Asian markets</span>
+          <h3>Whole raw frozen</h3>
+          <p>Kept for 72 hours in constantly flowing seawater so the lobsters clear their digestive tract, then frozen whole.</p>
+        </article>
+        <article class="form-card">
+          <span class="tag">Local and Asian markets</span>
+          <h3>Whole cooked</h3>
+          <p>Graded, packed into trays and sealed in shrink bags. Each 10 kg master carton holds four trays.</p>
+        </article>
+        <article class="form-card">
+          <span class="tag">Asian market</span>
+          <h3>Live</h3>
+          <p>Held 72 hours in freshly flowing seawater to empty the gut, then chilled in cold seawater to slow body functions and packed in poly cartons for the flight.</p>
+        </article>
+      </div>
+      <p class="promise">We are dedicated to delivering the freshest, highest quality West Coast Rock Lobster. Careful processing and strict adherence to industry standards mean exceptional freshness in every lobster, from the ocean to your plate.</p>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Supply chain and distribution</p>
+        <h2 class="display">From the traps to the container</h2>
+      </div>
+      <div class="mosaic">
+        <figure><img src="img/harvest.jpg" alt="Crew members on a boat lifting a lobster trap full of catch over the side" loading="lazy" width="1830" height="1080"><figcaption>Bringing a trap aboard</figcaption></figure>
+        <figure><img src="img/pots.jpg" alt="Stacks of rope-and-net lobster traps along a brick wall" loading="lazy" width="1400" height="1050"><figcaption>Traps stacked at the yard</figcaption></figure>
+        <figure><img src="img/lobsters.jpg" alt="A heap of live rock lobsters" loading="lazy" width="810" height="1080"><figcaption>The catch</figcaption></figure>
+        <figure><img src="img/crates.jpg" alt="Red, blue and yellow crates stacked beside rope and nets" loading="lazy" width="1400" height="1050"><figcaption>Crates and gear</figcaption></figure>
+        <figure><img src="img/container.jpg" alt="Cartons stacked on a pallet in front of an open shipping container" loading="lazy" width="1400" height="1050"><figcaption>Cartons ready to load</figcaption></figure>
+        <figure><img src="img/forklift.jpg" alt="A forklift operator moving a pallet of cartons in the yard" loading="lazy" width="1400" height="1050"><figcaption>Moving a pallet</figcaption></figure>
+      </div>
+
+      <div class="supply">
+        <p>Atushe runs a robust and efficient supply chain built for international markets. We use cold storage to preserve freshness and quality from the moment the lobsters are harvested until they reach their destination.</p>
+        <p>Our logistics network manages the complexities of international shipping, including temperature-controlled transport and rigorous quality checks, so shipments reach clients in optimal condition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why choose us</p>
+        <h2 class="display">A trusted partner in seafood</h2>
+      </div>
+      <div class="why">
+        <article>
+          <h3>Commitment to sustainability</h3>
+          <p>Sustainable harvesting practices that preserve marine ecosystems while providing premium products.</p>
+        </article>
+        <article>
+          <h3>Premium quality</h3>
+          <p>Careful processing and strict adherence to industry standards, so every lobster we deliver is fresh and of exceptional quality.</p>
+        </article>
+        <article>
+          <h3>Efficient supply chain</h3>
+          <p>Cold storage from harvest, temperature-controlled transport and rigorous quality checks for customers worldwide.</p>
+        </article>
+      </div>
+      <p class="why-close">Atushe combines sustainability, quality and reliability, so you receive the finest rock lobster products available.</p>
+    </div>
+  </section>
+
+  <section class="band" id="roots">
+    <div class="wrap roots">
+      <div>
+        <p class="eyebrow">L&uuml;deritz, Namibia</p>
+        <h2 class="display" style="font-size:clamp(1.9rem,4vw,2.6rem);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem">Owned by people from the coast</h2>
+        <p style="color:#C9DDE8;max-width:52ch">Our shareholders are Namibian citizens, predominantly originating from L&uuml;deritz. They are committed to growing the local economy and to caring for the waters it depends on.</p>
+      </div>
+      <div class="pics">
+        <img class="sign" src="img/luderitz-sign.jpg" alt="Large colourful LUDERITZ letters on the beach, with a ship spraying water in the bay" loading="lazy" width="1080" height="608">
+        <img class="post" src="img/signpost.jpg" alt="A painted signpost on the L&uuml;deritz waterfront with distances to Cape Town, Swakopmund and cities around the world" loading="lazy" width="900" height="1600">
+        <img class="harbour" src="img/beach-frame.jpg" alt="The L&uuml;deritz coastline seen through a yellow frame, with a red ship offshore" loading="lazy" width="1080" height="732">
+      </div>
+    </div>
+  </section>
+
+  <section id="board">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Meet the team</p>
+        <h2 class="display">Board of directors</h2>
+        <p>Atushe is governed by a board of five experienced professionals, led by Mr Damian Marias as Chairperson. The board is committed to transparency, accountability and continuous improvement, so Atushe meets and exceeds industry standards and stakeholder expectations.</p>
+      </div>
+      <ul class="board">
+        <li><div class="name">Damian Marias</div><div class="role">Chairperson</div></li>
+        <li><div class="name">Mina Leopoldt</div><div class="role">Vice Chairperson</div></li>
+        <li><div class="name">Wallace Bester</div><div class="role">Director</div></li>
+        <li><div class="name">Richard Cook</div><div class="role">Director</div></li>
+        <li><div class="name">L&rsquo;Oreal Tjiueza</div><div class="role">Director</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:2rem">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contact information</p>
+        <h2 class="display">Talk to Atushe</h2>
+        <p class="muted">For enquiries about our rock lobster products and supply, email or call us.</p>
+      </div>
+      <dl class="panel">
+        <div class="full"><dt>Company</dt><dd>Atushe Rock Lobsters Company (Pty) Ltd<br>Registration number 2001/0063</dd></div>
+        <div>
+          <dt>Email</dt>
+          <dd class="copy-row"><a href="mailto:info@atusherocklobster.com" id="email-text">info@atusherocklobster.com</a> <button class="copy" type="button" data-copy="email-text">Copy</button></dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd class="copy-row"><a href="tel:+264813634036" id="phone-text">+264 81 363 4036</a> <button class="copy" type="button" data-copy="phone-text">Copy</button></dd>
+        </div>
+        <div>
+          <dt>Website</dt>
+          <dd><a href="http://www.atusherocklobster.com/">www.atusherocklobster.com</a></dd>
+        </div>
+        <div>
+          <dt>Postal address</dt>
+          <dd>P.O. Box 81707, Olympia, Windhoek</dd>
+        </div>
+        <div class="full">
+          <dt>Registered address</dt>
+          <dd>Unit 6, Gold Street Business Park, Gold Street, Prosperita, Windhoek</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Atushe Rock Lobsters Company (Pty) Ltd</span>
+    <span>Excellence, sustainability, impact-driven harvesting.</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var node = document.getElementById(btn.dataset.copy);
+    var text = node.textContent.trim();
+    function done() { var old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = old; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(node);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
